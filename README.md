@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="하네스 깎는 장인입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.gif">
+  <img src="assets/header-light.gif" width="100%" alt="하네스 깎는 장인입니다.">
 </picture>
 
 ## 혼자 깎아 쓰는 하네스

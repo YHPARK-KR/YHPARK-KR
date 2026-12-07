@@ -92,23 +92,10 @@ function results(c) {
   return p.join("\n") + "\n";
 }
 
-// 맨 위 한 줄(사용자가 정한 문구 그대로)
-const HEADLINE = "하네스 깎는 장인";
-function header(c) {
-  const H = 112;
-  const p = [open(H, HEADLINE + "입니다.")];
-  p.push(panel(H, c));
-  p.push(`<text x="${PAD + 8}" y="70" font-size="36" font-weight="500" fill="${c.ink}" letter-spacing="-0.7">${HEADLINE}</text>`);
-  p.push(`<rect x="${PAD + 8}" y="84" width="40" height="3" rx="1.5" fill="${c.accent}"/>`);
-  p.push("</svg>");
-  return p.join("\n") + "\n";
-}
-
 fs.mkdirSync(__dirname + "/assets", { recursive: true });
 for (const [mode, prefix] of [["light", ""], ["dark", "dark-"]]) {
   const c = pick(prefix);
   fs.writeFileSync(`${__dirname}/assets/pipeline-${mode}.svg`, pipeline(c));
   fs.writeFileSync(`${__dirname}/assets/results-${mode}.svg`, results(c));
-  fs.writeFileSync(`${__dirname}/assets/header-${mode}.svg`, header(c));
 }
 console.log("ok");
