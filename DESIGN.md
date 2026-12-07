@@ -1,127 +1,148 @@
 ---
 version: alpha
-name: Precision Metric Panel
-description: Stitch 프로젝트 "Industrial AI Engineer Profile README"가 만든 디자인 시스템을 옮긴 것. 원본은 docs/stitch/DESIGN.md. README 그림은 build-figures.js가 이 값을 읽어 만든다.
+name: Console Readings
+description: Hallmark 테마 Console을 깃허브 프로필 README 그림에 옮긴 디자인 기준. README 그림은 build-figures.js가 이 값을 읽어 만든다.
 colors:
-  primary: "#0969DA"
-  before: "#8C959F"
-  ink: "#1F2328"
-  muted: "#656D76"
-  line: "#D0D7DE"
-  surface: "#FFFFFF"
-  well: "#F6F8FA"
-  dark-primary: "#388BFD"
-  dark-before: "#6E7681"
-  dark-ink: "#F0F6FC"
-  dark-muted: "#8B949E"
-  dark-line: "#30363D"
-  dark-surface: "#0D1117"
-  dark-well: "#161B22"
+  primary: "#116BB5"
+  accent: "#A15C00"
+  ink: "#101418"
+  ink-2: "#2E3339"
+  muted: "#555C63"
+  rule: "#D4D8DD"
+  rule-2: "#ACB2B9"
+  paper: "#F9FAFC"
+  paper-2: "#EFF2F5"
+  paper-3: "#E7EAED"
+  dark-primary: "#6EBCFC"
+  dark-accent: "#F7B83D"
+  dark-ink: "#ECEFF2"
+  dark-ink-2: "#C3C8CC"
+  dark-muted: "#9DA2A8"
+  dark-rule: "#2D3135"
+  dark-rule-2: "#484E54"
+  dark-paper: "#0D1013"
+  dark-paper-2: "#15191C"
+  dark-paper-3: "#06080B"
 typography:
   headline-md:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif"
-    fontSize: 16px
-    fontWeight: 700
-    lineHeight: 1.4
-  label-md:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif"
-    fontSize: 15px
-    fontWeight: 600
-    lineHeight: 1.4
+    fontFamily: "'Apple SD Gothic Neo', Pretendard, 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif"
+    fontSize: 17px
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: -0.01em
   body-md:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif"
+    fontFamily: "'Apple SD Gothic Neo', Pretendard, 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif"
     fontSize: 14px
     fontWeight: 400
-    lineHeight: 1.5
-  body-sm:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif"
+    lineHeight: 1.55
+  label-sm:
+    fontFamily: "'Apple SD Gothic Neo', Pretendard, 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif"
     fontSize: 13px
-    fontWeight: 400
-    lineHeight: 1.5
+    fontWeight: 500
+    lineHeight: 1.4
+  measure-md:
+    fontFamily: "'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace"
+    fontSize: 15px
+    fontWeight: 500
+    lineHeight: 1.4
+  measure-lg:
+    fontFamily: "'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace"
+    fontSize: 24px
+    fontWeight: 500
+    lineHeight: 1.1
 rounded:
-  sm: 2px
-  md: 4px
+  sm: 4px
+  md: 6px
+  lg: 10px
 spacing:
   xs: 4px
   sm: 8px
   md: 12px
-  lg: 16px
-  xl: 24px
+  lg: 20px
+  xl: 28px
 components:
   panel:
-    backgroundColor: "{colors.well}"
-    rounded: "{rounded.md}"
+    backgroundColor: "{colors.paper-2}"
+    rounded: "{rounded.lg}"
     padding: "{spacing.lg}"
-  step:
-    backgroundColor: "{colors.surface}"
+  cell:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-  step-active:
-    backgroundColor: "{colors.surface}"
+  reading:
     textColor: "{colors.primary}"
-    rounded: "{rounded.md}"
+    typography: "{typography.measure-lg}"
+  decision:
+    textColor: "{colors.accent}"
+    typography: "{typography.label-sm}"
   bar-before:
-    backgroundColor: "{colors.before}"
+    backgroundColor: "{colors.rule-2}"
     rounded: "{rounded.sm}"
   bar-after:
     backgroundColor: "{colors.primary}"
     rounded: "{rounded.sm}"
 ---
 
-# Precision Metric Panel
+# Console Readings
 
-> Stitch가 낸 원본은 `docs/stitch/`(DESIGN.md, code.html, screen.png)에 그대로 두었다. 아래는 그 값을 README 그림에 맞게 옮긴 것이고, 값이 다르면 위 토큰이 우선이다.
+hallmark: console (light=paper 계열 직접 파생, dark=graphite), deal 1/3, seed `github-profile-readme-industrial-automation-turned-ai-ebe0·bb4fc7f1·2026-12-07·r0`
 
 ## Overview
 
-깃허브 프로필 README에 들어가는 그림(팀 프로젝트 처리 순서, 바꾸기 전과 후 막대)에 쓴다. 채용 담당자와 개발자가 1분 안에 읽는 읽기형 화면이고, 공장 계측 화면처럼 숫자가 먼저 보이고 꾸밈은 없는 쪽을 택했다.
+깃허브 프로필 README(YHPARK-KR/YHPARK-KR)에 들어가는 그림에 쓴다. 읽는 사람은 채용 담당자와 개발자이고 1분 안에 훑는다. README 첫 문장이 「맡긴 결과가 맞는지 무엇으로 확인할지」이므로, 그림도 계측기 기록처럼 보이게 한다. 값과 단위가 먼저 보이고, 바꾼 값 옆에 이전 값이 남고, 사람이 내린 결정과 기계가 잰 값이 색으로 갈린다.
+
+테마 선택(2026-12-07): Hallmark `deal`이 modern-minimal에서 Console·Blueprint·Vantage를 냈다.
+
+- **Console을 골랐다.** 이 테마의 Range 「Readings(바뀐 값 위에 이전 값을 남김)」와 「사람=앰버, 계측=쿨 블루」 두 의미가 README의 전·후 수치와 「채택은 내가 정했다」는 문장에 그대로 맞는다. 고정폭 글꼴은 숫자에만 쓰므로 한글 본문과 충돌하지 않는다.
+- Blueprint는 도면 인식 프로젝트와 소재가 맞지만 대문자 제도 글꼴이 목소리의 중심이라 한글에서는 그 맛이 사라지고, 파란 종이를 칠한 그림이 깃허브 라이트 화면에서 무겁다.
+- Vantage는 검은 바탕+라임 하나라 디자인 정본의 AI 수렴 모습 ②에 걸려 버렸다.
 
 옮기면서 바꾼 것:
 
-- Stitch 머리말의 머티리얼 계열 토큰 48개 대신 본문 Colors 절이 적은 값(깃허브 바탕 `#FFFFFF`·`#0D1117`, 강조 코발트 `#0969DA`·`#388BFD` 등)만 썼다.
-- 글꼴은 Stitch의 Geist 대신 한글 때문에 프리텐다드를 앞에 두고 시스템 글꼴로 내려간다. README 그림은 SVG라 웹 글꼴을 불러오지 않는다. 행간은 배수로 바꿨다.
-- Stitch는 「이전」 수치 글자를 `#8C959F`로 칠했지만 흰 바탕 대비가 3:1이 안 된다. `before`는 막대에만 쓰고 이전 수치 글자는 `muted`(4.5:1 이상)로 쓴다.
-- Stitch 시안의 표 내용과 단계 이름 위 `[01] DETECTION` 같은 꼬리표는 시안이 지어낸 것이라 쓰지 않는다. 문구는 README 원문 그대로다.
-- 라이트·다크 그림을 따로 만들어 `<picture>`로 넣는다.
+- 이전 판(Stitch 「Precision Metric Panel」, 코발트 하나)은 `docs/stitch/`에 기록으로 남기고 기준에서 뺐다.
+- Console은 다크(graphite)가 기본이다. 깃허브 라이트 화면용은 테마의 `paper` 색 방향(밝은 바탕, 앰버 54%, 쿨 52%)을 따르되 바탕 색상각을 85에서 250으로 돌려 미색 바탕(AI 수렴 ①)을 피하고, 나머지 단계(paper-2·rule·muted)는 graphite의 명도 간격을 뒤집어 만들었다. 대비는 모두 4.5:1 이상이다(라이트 앰버 4.62∼4.97, 쿨 4.93∼5.30, muted 6.03 이상).
+- 깃허브 README의 SVG는 `<img>`로 열려 웹 글꼴을 불러오지 못한다. Host Grotesk·Atkinson Hyperlegible Mono 대신 한글 시스템 글꼴과 시스템 고정폭 글꼴로 내려간다.
+- 테마의 ok/bad(초록·빨강)는 diff용인데 README 그림에는 diff가 없으므로 쓰지 않는다.
 
 ## Colors
 
-- **강조 하나(코발트):** `primary` — 바꾼 뒤 수치와 막대, 처리 순서의 지금 단계. 그 밖의 의미색(초록·주황·빨강)은 쓰지 않는다.
-- **이전 값:** `before` — 바꾸기 전 막대. 글자는 `muted`.
-- **글자:** 제목·값 `ink`, 설명 `muted`.
-- **바탕:** 그림 판 `well`, 판 안의 단계 상자 `surface`, 구분선 `line`(1px).
-- 다크는 `dark-*` 같은 역할이다. 순검정·순백은 쓰지 않는다(깃허브 바탕 `#FFFFFF`는 판 안 상자에만).
+- **쿨 블루(`primary`)=계측기가 잰 값.** 바꾼 뒤 수치, 그 막대, 단계 번호. Console의 `--color-cool`.
+- **앰버(`accent`)=사람이 내린 결정.** 「운영 기본 엔진으로 채택」처럼 사람이 정한 결론 한 줄에만 쓴다. 그림 하나에 한 번.
+- **이전 값:** 막대는 `rule-2`, 글자는 `muted`에 가운데 줄을 긋는다.
+- **글자:** 제목 `ink`, 설명 `muted`, 단계 이름 `ink-2`.
+- **바탕:** 판 `paper-2`, 판 안 칸 `paper`, 칸 사이 1px `rule`. 다크는 `dark-*`가 같은 역할이다.
+- 세 번째 신호색, 그라디언트, 광채는 쓰지 않는다.
 
 ## Typography
 
-- 크기 차이와 굵기로만 위계를 준다. 그림 안 제목 16px/700, 단계 이름·수치 15px/600, 설명 13px.
-- 모든 숫자는 `font-variant-numeric: tabular-nums`.
-- 대문자 꼬리표, 고정폭 글꼴 흉내는 쓰지 않는다.
+- 제목 17px/500. 굵기 700은 쓰지 않는다.
+- 설명·꼬리표 13∼14px. 문장형 대소문자, 자간 없음.
+- 잰 값(수치+단위, 단계 번호)만 고정폭. 큰 값 24px/500, 단계 번호·작은 값 15px. 숫자는 `tabular-nums`.
 
 ## Layout
 
-- 그림 폭 830px(깃허브 README 본문 폭). README에서는 `width="100%"`로 줄어든다.
-- 판 안쪽 여백 16px, 묶음 사이 24px, 묶음 사이에는 1px 구분선.
-- 처리 순서는 같은 크기 상자 4개를 화살표로 잇는다. 막대 그림은 묶음마다 제목, 조건 한 줄, 전·후 막대 두 줄이고 값은 막대 끝에 바로 적는다(범례 상자, 격자선 없음).
+- 그림 폭 830px(깃허브 README 본문 폭), README에서는 `width="100%"`.
+- 판 안쪽 여백 20px. 서로 붙은 칸은 한 판을 1px 선으로 나눈 것이고 칸마다 테두리를 따로 두르지 않는다.
+- 처리 순서: 한 판을 네 칸으로 나누고 칸마다 단계 번호(쿨, 고정폭)와 이름. 아래 줄에 사람이 정한 결론(앰버)과 잰 값(쿨).
+- 전·후: 묶음마다 왼쪽에 제목과 조건, 오른쪽에 이전 값(줄 그음)→바꾼 값(큰 고정폭)을 적고 그 아래 두 막대. 범례·격자선 없음.
 
 ## Elevation & Depth
 
-그림자, 흐림, 그라디언트 없음. 깊이는 `well` 판과 그 안의 `surface` 상자, 1px 테두리로만 나눈다.
+그림자·광채·흐림 없음. 깊이는 바탕 세 단계(paper-3, paper, paper-2)와 1px 선으로만 나눈다.
 
 ## Shapes
 
-판과 상자 모서리 4px, 막대 2px. 알약 모양, 원형 배지는 쓰지 않는다.
+판 10px, 막대 4px. 알약 모양·원형 배지 없음.
 
 ## Components
 
-- 기반 라이브러리 없음(정적 SVG). 그림은 `build-figures.js`가 이 파일의 색 토큰을 읽어 만들고, 값은 손으로 SVG에 옮기지 않는다.
-- 움직임은 처리 순서 그림 하나에만 둔다: 지금 단계 상자의 테두리·글자가 1→4 순서로 코발트로 바뀌고 4단계에서 멈췄다가 다시 돈다. 움직임 줄이기 설정이면 4단계만 강조한 정지 화면이다.
+- 기반 라이브러리 없음(정적 SVG). `build-figures.js`가 이 파일 머리말의 색을 읽어 라이트·다크 SVG를 만든다. 값은 손으로 SVG에 옮기지 않는다.
+- 움직임 없음. Console은 값이 바뀔 때만 움직이고, README에는 바뀌는 값이 없다.
 
 ## Do's and Don'ts
 
-- Do: 바꾼 뒤 값만 강조색, 나머지는 중립색.
-- Do: 숫자는 그림 안에 직접 적고 그림의 `alt`에도 같은 숫자를 적는다.
-- Don't: 제목 위 꼬리표(키커), 이모지, 가운데점(`·`) 구분자.
-- Don't: 큰 숫자+작은 라벨 히어로, 같은 크기 카드 격자를 페이지 뼈대로 쓰기, 색 왼쪽 띠.
-- Don't: 눈에 띄는 움직임을 한 페이지에 둘 이상 두기.
-- Don't: 이름·아이디를 그림 글자로 넣기(프로필 맨 위 이름 그림은 2026-11-22에 뺐다).
+- Do: 수치는 원문 그대로, 단위와 조건을 같이 적고 그림 `alt`에도 같은 숫자를 적는다.
+- Do: 앰버는 사람의 결정, 쿨은 잰 값. 의미를 바꾸지 않는다.
+- Don't: 제목 위 꼬리표(키커), 이모지, 가운데점(`·`) 구분자, 대문자 꼬리표.
+- Don't: 고정폭 글꼴을 제목·꼬리표에 쓰기.
+- Don't: 그림자 있는 떠 있는 카드, 카드 안 카드, 색 왼쪽 띠.
+- Don't: 이름·아이디를 그림 글자로 넣기.

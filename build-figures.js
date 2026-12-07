@@ -1,63 +1,61 @@
-// README 그림을 만든다. 색은 DESIGN.md 머리말에서 읽는다.
+// README 그림을 만든다. 색과 글꼴은 DESIGN.md 머리말에서 읽는다(Hallmark Console).
 //   node build-figures.js  →  assets/pipeline-{light,dark}.svg, assets/results-{light,dark}.svg
 const fs = require("fs");
 
 const front = fs.readFileSync(__dirname + "/DESIGN.md", "utf8").split("---")[1];
-const colors = Object.fromEntries([...front.matchAll(/^  ([a-z-]+): "(#[0-9A-Fa-f]{6})"$/gm)].map((m) => [m[1], m[2]]));
+const colors = Object.fromEntries([...front.matchAll(/^  ([a-z0-9-]+): "(#[0-9A-Fa-f]{6})"$/gm)].map((m) => [m[1], m[2]]));
+const KEYS = ["primary", "accent", "ink", "ink-2", "muted", "rule", "rule-2", "paper", "paper-2", "paper-3"];
 const pick = (prefix) =>
-  Object.fromEntries(["primary", "before", "ink", "muted", "line", "surface", "well"].map((k) => {
+  Object.fromEntries(KEYS.map((k) => {
     const v = colors[prefix + k];
     if (!v) throw new Error(`DESIGN.md에 ${prefix + k} 색이 없다`);
-    return [k, v];
+    return [k.replace("-", ""), v];
   }));
+const font = (role) => {
+  const m = front.match(new RegExp(`  ${role}:\\n    fontFamily: "([^"]+)"`));
+  if (!m) throw new Error(`DESIGN.md에 ${role} 글꼴이 없다`);
+  return m[1];
+};
+const SANS = font("body-md"), MONO = font("measure-md");
 
-const FONT = "Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif";
-const W = 830;
+const W = 830, PAD = 20;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const open = (h, label) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="${esc(label)}" font-family="${FONT}" style="font-variant-numeric: tabular-nums">`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="${esc(label)}" font-family="${esc(SANS)}" style="font-variant-numeric: tabular-nums">`;
+const panel = (h, c) => `<rect x="0.5" y="0.5" width="${W - 1}" height="${h - 1}" rx="10" fill="${c.paper2}" stroke="${c.rule}"/>`;
+const mono = (x, y, size, fill, s, extra = "") =>
+  `<text x="${x}" y="${y}" font-family="${esc(MONO)}" font-size="${size}" font-weight="500" fill="${fill}"${extra}>${s}</text>`;
 
 // 팀 프로젝트 처리 순서
 const STEPS = ["심볼 검출", "텍스트 짝짓기", "배관 연결", "CAD 원본 추출"];
-const PIPE_CAPTION = "운영 기본 엔진으로 채택, 검출 모델 mAP50 0.986, 재현율 0.988(내부 검증셋)";
+const DECISION = "운영 기본 엔진으로 채택";
+// 글자는 본문 글꼴, 잰 값은 고정폭(쿨)
+const READING = [["검출 모델 ", 0], ["mAP50 0.986", 1], [", 재현율 ", 0], ["0.988", 1], ["(내부 검증셋)", 2]];
+const READING_TEXT = READING.map((r) => r[0]).join("");
 function pipeline(c) {
-  const H = 172, PAD = 16, TOP = 44, BH = 64, GAP = 40;
-  const bw = (W - PAD * 2 - GAP * (STEPS.length - 1)) / STEPS.length;
-  const CYCLE = 12; // 초. 단계마다 2초, 4단계에서 6초 머문다
-  const p = [open(H, `공정 도면 심볼 인식: ${STEPS.join(", ")} 순서로 처리. ${PIPE_CAPTION}.`)];
-  p.push(`<style>
-.s rect{stroke:${c.line}} .s text{fill:${c.ink}}
-.s4 rect{stroke:${c.primary}} .s4 text{fill:${c.primary}}
-@media (prefers-reduced-motion:no-preference){
-.s1 rect,.s2 rect,.s3 rect,.s4 rect{animation:${CYCLE}s steps(1) infinite}
-.s1 text,.s2 text,.s3 text,.s4 text{animation:${CYCLE}s steps(1) infinite}
-.s1 rect{animation-name:b1}.s1 text{animation-name:t1}
-.s2 rect{animation-name:b2}.s2 text{animation-name:t2}
-.s3 rect{animation-name:b3}.s3 text{animation-name:t3}
-.s4 rect{animation-name:b4}.s4 text{animation-name:t4}
-@keyframes b1{0%{stroke:${c.primary}}16.66%{stroke:${c.line}}}
-@keyframes t1{0%{fill:${c.primary}}16.66%{fill:${c.ink}}}
-@keyframes b2{0%{stroke:${c.line}}16.66%{stroke:${c.primary}}33.33%{stroke:${c.line}}}
-@keyframes t2{0%{fill:${c.ink}}16.66%{fill:${c.primary}}33.33%{fill:${c.ink}}}
-@keyframes b3{0%{stroke:${c.line}}33.33%{stroke:${c.primary}}50%{stroke:${c.line}}}
-@keyframes t3{0%{fill:${c.ink}}33.33%{fill:${c.primary}}50%{fill:${c.ink}}}
-@keyframes b4{0%{stroke:${c.line}}50%{stroke:${c.primary}}}
-@keyframes t4{0%{fill:${c.ink}}50%{fill:${c.primary}}}
-}
-</style>`);
-  p.push(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="4" fill="${c.well}" stroke="${c.line}"/>`);
-  p.push(`<text x="${PAD}" y="28" font-size="16" font-weight="700" fill="${c.ink}">공정 도면 심볼 인식</text>`);
+  const TOP = 52, CH = 76, H = TOP + CH + 64;
+  const cw = (W - PAD * 2) / STEPS.length;
+  const p = [open(H, `공정 도면 심볼 인식: ${STEPS.join(", ")} 순서로 처리. ${DECISION}. ${READING_TEXT}.`)];
+  p.push(panel(H, c));
+  p.push(`<text x="${PAD}" y="34" font-size="17" font-weight="500" fill="${c.ink}" letter-spacing="-0.17">공정 도면 심볼 인식</text>`);
+  // 한 판을 네 칸으로 나눈다
+  p.push(`<rect x="${PAD + 0.5}" y="${TOP + 0.5}" width="${W - PAD * 2 - 1}" height="${CH - 1}" rx="6" fill="${c.paper}" stroke="${c.rule}"/>`);
   STEPS.forEach((name, i) => {
-    const x = PAD + i * (bw + GAP);
-    p.push(`<g class="s s${i + 1}"><rect x="${x + 0.5}" y="${TOP + 0.5}" width="${bw - 1}" height="${BH - 1}" rx="4" fill="${c.surface}"/>` +
-      `<text x="${x + bw / 2}" y="${TOP + BH / 2 + 5}" text-anchor="middle" font-size="15" font-weight="600">${name}</text></g>`);
+    const x = PAD + i * cw;
+    if (i > 0) p.push(`<line x1="${x + 0.5}" y1="${TOP + 1}" x2="${x + 0.5}" y2="${TOP + CH - 1}" stroke="${c.rule}"/>`);
+    p.push(mono(x + 16, TOP + 28, 15, c.primary, String(i + 1)));
+    p.push(`<text x="${x + 16}" y="${TOP + 56}" font-size="15" font-weight="500" fill="${c.ink2}">${name}</text>`);
     if (i < STEPS.length - 1) {
-      const ax = x + bw + 10, ay = TOP + BH / 2;
-      p.push(`<path d="M${ax} ${ay}H${ax + GAP - 20}M${ax + GAP - 25} ${ay - 5}L${ax + GAP - 20} ${ay}L${ax + GAP - 25} ${ay + 5}" fill="none" stroke="${c.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+      const ax = x + cw - 26, ay = TOP + 51;
+      p.push(`<path d="M${ax} ${ay}h12m-4 -4l4 4l-4 4" fill="none" stroke="${c.muted}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`);
     }
   });
-  p.push(`<line x1="${PAD}" y1="${TOP + BH + 20.5}" x2="${W - PAD}" y2="${TOP + BH + 20.5}" stroke="${c.line}"/>`);
-  p.push(`<text x="${PAD}" y="${H - 22}" font-size="13" fill="${c.muted}">${PIPE_CAPTION}</text>`);
+  const by = TOP + CH + 36;
+  p.push(`<text x="${PAD}" y="${by}" font-size="14" font-weight="500" fill="${c.accent}">${DECISION}</text>`);
+  const span = ([t, k]) => k === 1
+    ? `<tspan font-family="${esc(MONO)}" font-weight="500" fill="${c.primary}">${t}</tspan>`
+    : `<tspan fill="${c.muted}"${k === 2 ? ' dx="4" font-size="13"' : ""}>${t}</tspan>`;
+  p.push(`<text x="${PAD + 176}" y="${by}" font-size="14">${READING.map(span).join("")}</text>`);
   p.push("</svg>");
   return p.join("\n") + "\n";
 }
@@ -65,25 +63,28 @@ function pipeline(c) {
 // 같은 조건에서 바꾸기 전과 후. full=막대 끝값(이 값이면 막대 최대 길이)
 const GROUPS = [
   { title: "노트 검색", note: "같은 119개 질문, 노트 단위 R@10", before: 78.2, after: 88.2, full: 100, fmt: (v) => v.toFixed(1) + "%" },
-  { title: "개인정보 가림", note: "같은 22개 사례, 실제 가려진 결과 기준 재현율", before: 0.875, after: 1.0, full: 1, fmt: (v) => v.toFixed(3) },
+  { title: "개인정보 가림", note: "같은 22개 사례, 실제로 가려진 결과 기준 재현율", before: 0.875, after: 1.0, full: 1, fmt: (v) => v.toFixed(3) },
   { title: "관상네컷", note: "같은 사진 기준 응답 시간, 짧을수록 좋음", before: 80, after: 40, full: 80, fmt: (v) => v + "초" },
 ];
 function results(c) {
-  const PAD = 16, STRIDE = 116, LABEL = 32, BAR_MAX = 600, BH = 12;
-  const H = PAD + (GROUPS.length - 1) * STRIDE + 86 + PAD;
+  const STRIDE = 112, BAR_X = 330, BAR_MAX = W - PAD - BAR_X, BH = 8;
+  const H = PAD + GROUPS.length * STRIDE + 4;
   const alt = "같은 조건에서 바꾸기 전과 후. " + GROUPS.map((g) => `${g.title} ${g.fmt(g.before)}에서 ${g.fmt(g.after)}`).join(", ") + ".";
   const p = [open(H, alt)];
-  p.push(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="4" fill="${c.well}" stroke="${c.line}"/>`);
+  p.push(panel(H, c));
   GROUPS.forEach((g, i) => {
     const y0 = PAD + i * STRIDE;
-    if (i > 0) p.push(`<line x1="${PAD}" y1="${y0 - 17.5}" x2="${W - PAD}" y2="${y0 - 17.5}" stroke="${c.line}"/>`);
-    p.push(`<text x="${PAD}" y="${y0 + 16}" font-size="16" font-weight="700" fill="${c.ink}">${g.title}</text>`);
-    p.push(`<text x="${PAD}" y="${y0 + 36}" font-size="13" fill="${c.muted}">${g.note}</text>`);
-    [["전", g.before, c.before, c.muted, 400], ["후", g.after, c.primary, c.primary, 700]].forEach(([lab, v, bar, txt, wt], j) => {
-      const by = y0 + 52 + j * 22, w = (v / g.full) * BAR_MAX, bx = PAD + LABEL;
-      p.push(`<text x="${PAD}" y="${by + BH - 1}" font-size="13" fill="${c.muted}">${lab}</text>`);
-      p.push(`<rect x="${bx}" y="${by}" width="${w.toFixed(1)}" height="${BH}" rx="2" fill="${bar}"/>`);
-      p.push(`<text x="${(bx + w + 10).toFixed(1)}" y="${by + BH - 1}" font-size="15" font-weight="${wt}" fill="${txt}">${g.fmt(v)}</text>`);
+    if (i > 0) p.push(`<line x1="${PAD}" y1="${y0 - 0.5}" x2="${W - PAD}" y2="${y0 - 0.5}" stroke="${c.rule}"/>`);
+    p.push(`<text x="${PAD}" y="${y0 + 32}" font-size="17" font-weight="500" fill="${c.ink}" letter-spacing="-0.17">${g.title}</text>`);
+    p.push(`<text x="${PAD}" y="${y0 + 54}" font-size="13" fill="${c.muted}">${g.note}</text>`);
+    // 이전 값(줄 그음) → 바꾼 값
+    p.push(`<text x="${BAR_X}" y="${y0 + 37}" font-family="${esc(MONO)}" font-weight="500">` +
+      `<tspan font-size="15" fill="${c.muted}" text-decoration="line-through">${g.fmt(g.before)}</tspan>` +
+      `<tspan font-size="15" fill="${c.muted}" dx="10">→</tspan>` +
+      `<tspan font-size="24" fill="${c.primary}" dx="10">${g.fmt(g.after)}</tspan></text>`);
+    [[g.before, c.rule2], [g.after, c.primary]].forEach(([v, fill], j) => {
+      const w = (v / g.full) * BAR_MAX;
+      p.push(`<rect x="${BAR_X}" y="${y0 + 56 + j * 14}" width="${w.toFixed(1)}" height="${BH}" rx="4" fill="${fill}"/>`);
     });
   });
   p.push("</svg>");
