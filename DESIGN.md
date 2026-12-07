@@ -122,7 +122,7 @@ hallmark: console (light=paper 계열 직접 파생, dark=graphite), deal 1/3, s
 
 - 그림 폭 830px(깃허브 README 본문 폭), README에서는 `width="100%"`.
 - 판 안쪽 여백 20px. 서로 붙은 칸은 한 판을 1px 선으로 나눈 것이고 칸마다 테두리를 따로 두르지 않는다.
-- 맨 위: 깃허브 프로필에서 흔히 쓰는 capsule-render 배너(`type=soft`, 물결형은 반투명이라 라이트에서 회색·다크에서 안 보여 뺐다, 바탕 `dark-paper-2` #15191C, 글자 `dark-ink` #ECEFF2, `fadeIn`)에 사용자가 정한 문구 하나, 그 아래 readme-typing-svg로 README에 있는 수치 세 줄을 타이핑한다(라이트 `primary`, 다크 `dark-primary`, Noto Sans KR 500). 외부 서비스(vercel)가 그리므로 서비스가 멈추면 그림이 빈다(2026-12-07 사용자 지시 「다른 리드미에 많이 쓰는것들 참고해서」).
+- 맨 위: `build-header.py`가 만드는 배너 PNG 두 장(라이트 바탕 `paper-2` #EFF2F5·글자 `ink`, 다크 바탕 `dark-paper-2` #15191C·글자 `dark-ink`, 보조 줄은 `muted`/`dark-muted`). 오른쪽 그림은 한복 차림 노인이 작은 로봇에게 채울 나무 하네스를 깎는 일러스트(`assets/src/elder.png`, Codex `image_gen`으로 생성, 글자 없음). 글자는 그림에 그리지 않고 코드로 얹는다. 글꼴은 눈누에 「배민 주아체」로 올라 있는 Jua(우아한형제들, SIL OFL 1.1, 원본과 라이선스 `assets/src/`)이며 배너에만 쓴다(2026-12-07 사용자 지시 「하네스 깎는 노인 귀엽게 이미지 만들어서 넣고 폰트도 눈누보고」). 이전의 GIF와 capsule-render·타이핑 배너는 뺐다.
 - 처리 순서: 한 판을 네 칸으로 나누고 칸마다 단계 번호(쿨, 고정폭)와 이름. 아래 줄에 사람이 정한 결론(앰버)과 잰 값(쿨).
 - 전·후: 묶음마다 왼쪽에 제목과 조건 두 줄, 오른쪽에 이전 값(줄 그음)→바꾼 값(큰 고정폭)을 적고 그 아래 두 막대. 범례·격자선 없음.
 
@@ -137,7 +137,7 @@ hallmark: console (light=paper 계열 직접 파생, dark=graphite), deal 1/3, s
 ## Components
 
 - 기반 라이브러리 없음(정적 SVG). `build-figures.js`가 이 파일 머리말의 색을 읽어 라이트·다크 SVG를 만든다. 값은 손으로 SVG에 옮기지 않는다.
-- 움직임은 맨 위 배너의 fadeIn과 타이핑 한 줄뿐이다(사용자 요청). 나머지 그림은 Console 원칙대로 움직이지 않는다.
+- 움직이는 그림은 없다. 모든 그림이 Console 원칙대로 멈춰 있다.
 
 ## Do's and Don'ts
 

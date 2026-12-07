@@ -1,15 +1,11 @@
-<img src="https://capsule-render.vercel.app/api?type=soft&color=15191C&height=150&section=header&text=%ED%95%98%EB%84%A4%EC%8A%A4%20%EA%B9%8E%EB%8A%94%20%EC%9E%A5%EC%9D%B8&fontSize=46&fontColor=ECEFF2&fontAlignY=50&animation=fadeIn" width="100%" alt="하네스 깎는 장인">
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Noto+Sans+KR&weight=500&size=20&pause=1400&color=6EBCFC&center=true&vCenter=true&width=620&height=40&lines=%EB%85%B8%ED%8A%B8%20%EA%B2%80%EC%83%89%20R%4010%2078.2%25%20%E2%86%92%2088.2%25%3B%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EA%B0%80%EB%A6%BC%20%EC%9E%AC%ED%98%84%EC%9C%A8%200.875%20%E2%86%92%201.000%3B%EB%8F%84%EB%A9%B4%20%EC%8B%AC%EB%B3%BC%20%EA%B2%80%EC%B6%9C%20mAP50%200.986">
-    <img src="https://readme-typing-svg.demolab.com?font=Noto+Sans+KR&weight=500&size=20&pause=1400&color=116BB5&center=true&vCenter=true&width=620&height=40&lines=%EB%85%B8%ED%8A%B8%20%EA%B2%80%EC%83%89%20R%4010%2078.2%25%20%E2%86%92%2088.2%25%3B%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EA%B0%80%EB%A6%BC%20%EC%9E%AC%ED%98%84%EC%9C%A8%200.875%20%E2%86%92%201.000%3B%EB%8F%84%EB%A9%B4%20%EC%8B%AC%EB%B3%BC%20%EA%B2%80%EC%B6%9C%20mAP50%200.986" alt="노트 검색 R@10 78.2%에서 88.2%, 개인정보 가림 재현율 0.875에서 1.000, 도면 심볼 검출 mAP50 0.986">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" width="100%" alt="하네스 깎는 장인. AI 에이전트가 일하는 틀을 직접 만들어 씁니다. 한복 차림의 노인이 작은 로봇에게 채울 나무 하네스를 깎고 있는 그림">
+</picture>
 
 ## 혼자 깎아 쓰는 하네스
 
-AI 에이전트가 일하는 틀을 직접 만들어 씁니다. 검색, 개인정보 가림, 작업 위임, 수집, 감시가 여기에 들어갑니다.
+검색, 개인정보 가림, 작업 위임, 수집, 감시가 여기에 들어갑니다.
 
 | 하네스 | 확인한 것 |
 | :--- | :--- |
