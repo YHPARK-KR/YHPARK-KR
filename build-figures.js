@@ -28,9 +28,9 @@ const mono = (x, y, size, fill, s, extra = "") =>
 
 // 팀 프로젝트 처리 순서
 const STEPS = ["심볼 검출", "텍스트 짝짓기", "배관 연결", "CAD 원본 추출"];
-const DECISION = "운영 기본 엔진으로 채택";
+const DECISION = "팀 시스템의 기본 엔진으로 채택";
 // 글자는 본문 글꼴, 잰 값은 고정폭(쿨)
-const READING = [["검출 모델 ", 0], ["mAP50 0.986", 1], [", 재현율 ", 0], ["0.988", 1], ["(내부 검증셋)", 2]];
+const READING = [["검출 모델 ", 0], ["mAP50 0.986", 1], [", 재현율 ", 0], ["0.988", 1], ["(내부 검증셋 82타일)", 2]];
 const READING_TEXT = READING.map((r) => r[0]).join("");
 function pipeline(c) {
   const TOP = 52, CH = 76, H = TOP + CH + 64;
@@ -55,16 +55,16 @@ function pipeline(c) {
   const span = ([t, k]) => k === 1
     ? `<tspan font-family="${esc(MONO)}" font-weight="500" fill="${c.primary}">${t}</tspan>`
     : `<tspan fill="${c.muted}"${k === 2 ? ' dx="4" font-size="13"' : ""}>${t}</tspan>`;
-  p.push(`<text x="${PAD + 176}" y="${by}" font-size="14">${READING.map(span).join("")}</text>`);
+  p.push(`<text x="${PAD + 216}" y="${by}" font-size="14">${READING.map(span).join("")}</text>`);
   p.push("</svg>");
   return p.join("\n") + "\n";
 }
 
 // 같은 조건에서 바꾸기 전과 후. full=막대 끝값(이 값이면 막대 최대 길이)
 const GROUPS = [
-  { title: "노트 검색", note: "같은 119개 질문, 노트 단위 R@10", before: 78.2, after: 88.2, full: 100, fmt: (v) => v.toFixed(1) + "%" },
-  { title: "개인정보 가림", note: "같은 22개 사례, 실제로 가려진 결과 기준 재현율", before: 0.875, after: 1.0, full: 1, fmt: (v) => v.toFixed(3) },
-  { title: "관상네컷", note: "같은 사진 기준 응답 시간, 짧을수록 좋음", before: 80, after: 40, full: 80, fmt: (v) => v + "초" },
+  { title: "노트 검색", note: "같은 119개 질문, 노트 단위 R@10", note2: "벡터 단독 대 하이브리드", before: 78.2, after: 88.2, full: 100, fmt: (v) => v.toFixed(1) + "%" },
+  { title: "개인정보 가림", note: "같은 22개 사례, 가려진 결과 기준 재현율", note2: "오탐률은 그대로", before: 0.875, after: 1.0, full: 1, fmt: (v) => v.toFixed(3) },
+  { title: "관상네컷", note: "같은 사진 기준 평균 응답 시간", note2: "짧을수록 좋음", before: 80, after: 40, full: 80, fmt: (v) => v + "초" },
 ];
 function results(c) {
   const STRIDE = 112, BAR_X = 330, BAR_MAX = W - PAD - BAR_X, BH = 8;
@@ -77,6 +77,7 @@ function results(c) {
     if (i > 0) p.push(`<line x1="${PAD}" y1="${y0 - 0.5}" x2="${W - PAD}" y2="${y0 - 0.5}" stroke="${c.rule}"/>`);
     p.push(`<text x="${PAD}" y="${y0 + 32}" font-size="17" font-weight="500" fill="${c.ink}" letter-spacing="-0.17">${g.title}</text>`);
     p.push(`<text x="${PAD}" y="${y0 + 54}" font-size="13" fill="${c.muted}">${g.note}</text>`);
+    if (g.note2) p.push(`<text x="${PAD}" y="${y0 + 72}" font-size="13" fill="${c.muted}">${g.note2}</text>`);
     // 이전 값(줄 그음) → 바꾼 값
     p.push(`<text x="${BAR_X}" y="${y0 + 37}" font-family="${esc(MONO)}" font-weight="500">` +
       `<tspan font-size="15" fill="${c.muted}" text-decoration="line-through">${g.fmt(g.before)}</tspan>` +
@@ -91,10 +92,23 @@ function results(c) {
   return p.join("\n") + "\n";
 }
 
+// 맨 위 한 줄(사용자가 정한 문구 그대로)
+const HEADLINE = "하네스 깎는 장인";
+function header(c) {
+  const H = 112;
+  const p = [open(H, HEADLINE + "입니다.")];
+  p.push(panel(H, c));
+  p.push(`<text x="${PAD + 8}" y="70" font-size="36" font-weight="500" fill="${c.ink}" letter-spacing="-0.7">${HEADLINE}</text>`);
+  p.push(`<rect x="${PAD + 8}" y="84" width="40" height="3" rx="1.5" fill="${c.accent}"/>`);
+  p.push("</svg>");
+  return p.join("\n") + "\n";
+}
+
 fs.mkdirSync(__dirname + "/assets", { recursive: true });
 for (const [mode, prefix] of [["light", ""], ["dark", "dark-"]]) {
   const c = pick(prefix);
   fs.writeFileSync(`${__dirname}/assets/pipeline-${mode}.svg`, pipeline(c));
   fs.writeFileSync(`${__dirname}/assets/results-${mode}.svg`, results(c));
+  fs.writeFileSync(`${__dirname}/assets/header-${mode}.svg`, header(c));
 }
 console.log("ok");

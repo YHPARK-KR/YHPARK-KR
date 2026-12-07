@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 192" width="830" height="192" role="img" aria-label="공정 도면 심볼 인식: 심볼 검출, 텍스트 짝짓기, 배관 연결, CAD 원본 추출 순서로 처리. 운영 기본 엔진으로 채택. 검출 모델 mAP50 0.986, 재현율 0.988(내부 검증셋)." font-family="'Apple SD Gothic Neo', Pretendard, 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" style="font-variant-numeric: tabular-nums">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 192" width="830" height="192" role="img" aria-label="공정 도면 심볼 인식: 심볼 검출, 텍스트 짝짓기, 배관 연결, CAD 원본 추출 순서로 처리. 팀 시스템의 기본 엔진으로 채택. 검출 모델 mAP50 0.986, 재현율 0.988(내부 검증셋 82타일)." font-family="'Apple SD Gothic Neo', Pretendard, 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" style="font-variant-numeric: tabular-nums">
 <rect x="0.5" y="0.5" width="829" height="191" rx="10" fill="#15191C" stroke="#2D3135"/>
 <text x="20" y="34" font-size="17" font-weight="500" fill="#ECEFF2" letter-spacing="-0.17">공정 도면 심볼 인식</text>
 <rect x="20.5" y="52.5" width="789" height="75" rx="6" fill="#0D1013" stroke="#2D3135"/>
@@ -16,6 +16,6 @@
 <line x1="613" y1="53" x2="613" y2="127" stroke="#2D3135"/>
 <text x="628.5" y="80" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="500" fill="#6EBCFC">4</text>
 <text x="628.5" y="108" font-size="15" font-weight="500" fill="#C3C8CC">CAD 원본 추출</text>
-<text x="20" y="164" font-size="14" font-weight="500" fill="#F7B83D">운영 기본 엔진으로 채택</text>
-<text x="196" y="164" font-size="14"><tspan fill="#9DA2A8">검출 모델 </tspan><tspan font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="500" fill="#6EBCFC">mAP50 0.986</tspan><tspan fill="#9DA2A8">, 재현율 </tspan><tspan font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="500" fill="#6EBCFC">0.988</tspan><tspan fill="#9DA2A8" dx="4" font-size="13">(내부 검증셋)</tspan></text>
+<text x="20" y="164" font-size="14" font-weight="500" fill="#F7B83D">팀 시스템의 기본 엔진으로 채택</text>
+<text x="236" y="164" font-size="14"><tspan fill="#9DA2A8">검출 모델 </tspan><tspan font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="500" fill="#6EBCFC">mAP50 0.986</tspan><tspan fill="#9DA2A8">, 재현율 </tspan><tspan font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace" font-weight="500" fill="#6EBCFC">0.988</tspan><tspan fill="#9DA2A8" dx="4" font-size="13">(내부 검증셋 82타일)</tspan></text>
 </svg>
